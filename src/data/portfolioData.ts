@@ -400,7 +400,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Fluid UI transitions and scroll-driven interactions driven by Framer Motion",
       "Modern WebP and SVG asset optimization preserving visual fidelity without sacrificing load speed",
     ],
-    liveUrl: "https://bhumi.web.id",
+    liveUrl: "https://bhumi-web.netlify.app/",
     githubUrl: "https://github.com/JulhanAbdulMalik",
     featured: false,
   },

@@ -68,7 +68,7 @@ export function PortfolioPreviewSection() {
         return {
           category: "Landing Page & Game Edukasi",
           isConfidential: false,
-          liveUrl: project.liveUrl || "https://bhumi.web.id",
+          liveUrl: project.liveUrl || "https://bhumi-web.netlify.app/",
         };
       case "discussion-forum":
         return {
