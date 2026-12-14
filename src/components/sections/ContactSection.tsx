@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { Mail, MessageCircle, MapPin, Clock, Copy, Check, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { socialLinks } from "@/data/navigation";
+import { socialLinks, buildWhatsAppUrl } from "@/data/navigation";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
+import { trackContactSubmit, trackWhatsAppClick } from "@/lib/analytics";
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -40,13 +41,14 @@ export function ContactSection() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackContactSubmit(formData.serviceType);
     const text = `Halo Mas Julhan, perkenalkan saya ${formData.fullName || "(Nama Klien)"}.
 • Email: ${formData.email || "-"}
 • Kebutuhan: ${formData.serviceType}
 • Pesan: ${formData.message || "Ingin konsultasi pembuatan website/aplikasi."}`;
 
     window.open(
-      `https://wa.me/6283111030309?text=${encodeURIComponent(text)}`,
+      buildWhatsAppUrl(text),
       "_blank",
       "noopener,noreferrer"
     );
@@ -58,20 +60,18 @@ export function ContactSection() {
       className="pt-0 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-[#000519] relative bg-white border-b border-dashed border-neutral-300"
     >
       {/* ── Main Unified Architectural Grid Table (Kotak Siku 90° + Garis Strip Putus-Putus / wpu.id 1:1) ── */}
-      <div className="max-w-[84rem] mx-auto w-full border-x border-b border-dashed border-neutral-300 bg-white rounded-none shadow-none">
+      <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-neutral-300 bg-white rounded-none shadow-none">
         
         {/* ════════════════════════════════════════════════════════════════
-            ROW 0: Top Spacer Row (Baris Margin Kosong di Awal Section 6)
-            Memberikan ruang napas (breathing room) di awal section tanpa garis tengah
+            ROW 0: Top Spacer Row (Golden Master: 48px mobile / 64px desktop)
         ════════════════════════════════════════════════════════════════ */}
         <div
-          className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+          className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
           aria-hidden="true"
         />
 
         {/* ════════════════════════════════════════════════════════════════
-            ROW 1: Header Row (Kontak Langsung: Judul di Atas, Deskripsi di Bawah)
-            Satu blok utuh presisi seperti Section 2
+            ROW 1: Header Row (Golden Master Standard)
         ════════════════════════════════════════════════════════════════ */}
         <MotionFadeIn
           direction="up"
@@ -79,22 +79,22 @@ export function ContactSection() {
           className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-neutral-300 flex flex-col justify-center space-y-4 sm:space-y-5"
         >
           {/* Bagian Atas: Badge + Judul */}
-          <div className="space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
-              <Mail className="w-3.5 h-3.5 text-[#007FA1]" />
+          <div className="space-y-4 w-full">
+            <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
+              <Mail className="w-3 h-3 text-[#007FA1]" />
               <span>Get in Touch</span>
             </div>
 
-            <h2 className="text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] font-semibold text-[#000519] leading-[1.12] tracking-[-0.03em]">
-              Ayo wujudkan ide{" "}
-              <span className="text-[#007FA1]">
+            <h2 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-[#000519] leading-[1.18] tracking-[-0.025em] w-full max-w-none">
+              <span className="block">Ayo wujudkan ide</span>
+              <span className="block text-[#007FA1]">
                 digital Anda bersama saya.
               </span>
             </h2>
           </div>
 
           {/* Bagian Bawah: Deskripsi */}
-          <p className="text-sm sm:text-base text-[#52525b] leading-relaxed font-normal max-w-none">
+          <p className="text-sm sm:text-[15px] text-[#52525b] leading-relaxed font-normal w-full max-w-none">
             Punya pertanyaan teknis, rencana proyek website atau aplikasi mobile, atau ingin mendiskusikan estimasi biaya? Saya siap membantu.
           </p>
         </MotionFadeIn>
@@ -156,6 +156,7 @@ export function ContactSection() {
                   href={socialLinks.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("contact_direct_channel")}
                   className="text-base sm:text-lg font-semibold text-[#000519] hover:text-emerald-600 transition-colors tracking-tight block"
                 >
                   +62 831-1103-0309
@@ -285,11 +286,11 @@ export function ContactSection() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-lg bg-[#007FA1] hover:bg-[#009ac2] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all duration-200 cursor-pointer group"
+                className="w-full h-9 px-4 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-all duration-200 cursor-pointer group"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5" />
                 <span>Kirim Pesan via WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </button>
 
               {/* De-risking & Trust Guarantees */}
@@ -318,11 +319,10 @@ export function ContactSection() {
         </div>
  
         {/* ════════════════════════════════════════════════════════════════
-            ROW 3: Bottom Spacer Row (Baris Margin Kosong di Akhir Section 6)
-            Memberikan ruang napas (breathing room) di akhir section tanpa garis tengah
+            ROW 3: Bottom Spacer Row (Golden Master: 48px mobile / 64px desktop)
         ════════════════════════════════════════════════════════════════ */}
         <div
-          className="w-full border-t border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+          className="w-full border-t border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
           aria-hidden="true"
         />
 

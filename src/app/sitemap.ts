@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blogData";
+import { nicheServicesData } from "@/data/nicheServicesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://julhan.my.id";
@@ -17,6 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
+  // Dedicated niche service SEO landing pages
+  const nicheServiceRoutes = nicheServicesData.map((niche) => ({
+    url: `${baseUrl}/services/${niche.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
   // Dynamic article routes
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/artikel/${post.slug}`,
@@ -25,6 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...nicheServiceRoutes, ...blogRoutes];
 }
 

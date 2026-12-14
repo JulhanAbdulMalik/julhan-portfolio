@@ -11,7 +11,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const techPills = [
-  "Next.js 16",
+  "Next.js 15",
   "React 19",
   "TypeScript",
   "Flutter",
@@ -27,11 +27,19 @@ export const techPills = [
   "Cloudinary",
 ];
 
+export const WHATSAPP_NUMBER = "6283111030309";
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const socialLinks = {
   github: "https://github.com/JulhanAbdulMalik",
   linkedin: "https://www.linkedin.com/in/julhan-abdul-malik/",
   credly: "https://www.credly.com/users/julhan-abdul-malik/",
-  whatsapp: "https://wa.me/6283111030309?text=Halo%20Julhan,%20saya%20tertarik%20untuk%20konsultasi%20pembuatan%20website/aplikasi.",
+  whatsapp: buildWhatsAppUrl(
+    "Halo Julhan, saya tertarik untuk konsultasi pembuatan website/aplikasi."
+  ),
   email: "julhanabdulmalik@gmail.com",
   instagram: "https://www.instagram.com/julhan_a_malik/",
 };

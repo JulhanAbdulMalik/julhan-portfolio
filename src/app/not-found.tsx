@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Terminal, Home, Briefcase, Layers, ArrowRight } from "lucide-react";
+import { Terminal, Home, Briefcase, Layers, ArrowRight, ArrowUpRight } from "lucide-react";
+import { buildWhatsAppUrl } from "@/data/navigation";
 
 export default function NotFoundPage() {
   return (
@@ -82,39 +83,38 @@ export default function NotFoundPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 max-w-2xl mx-auto">
           <Link
             href="/"
-            className="p-3.5 rounded-2xl bg-[#020c24] border border-white/[0.08] hover:border-[#007FA1] text-[#a1a1aa] hover:text-white transition-all flex items-center justify-center gap-2 group"
+            className="h-9 px-3.5 rounded-lg bg-transparent hover:bg-white/10 border border-dashed border-white/40 hover:border-white text-white text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5 group"
           >
-            <Home className="w-4 h-4 text-[#07DFFF] group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-semibold">
-              Ke Beranda
-            </span>
+            <Home className="w-3.5 h-3.5 text-[#07DFFF]" />
+            <span>Ke Beranda</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </Link>
 
           <Link
             href="/#portfolio"
-            className="p-3.5 rounded-2xl bg-[#020c24] border border-white/[0.08] hover:border-[#007FA1] text-[#a1a1aa] hover:text-white transition-all flex items-center justify-center gap-2 group"
+            className="h-9 px-3.5 rounded-lg bg-transparent hover:bg-white/10 border border-dashed border-white/40 hover:border-white text-white text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5 group"
           >
-            <Briefcase className="w-4 h-4 text-[#07DFFF] group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-semibold">
-              Lihat Portfolio
-            </span>
+            <Briefcase className="w-3.5 h-3.5 text-[#07DFFF]" />
+            <span>Lihat Portfolio</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </Link>
 
           <Link
             href="/services"
-            className="p-3.5 rounded-2xl bg-[#020c24] border border-white/[0.08] hover:border-[#007FA1] text-[#a1a1aa] hover:text-white transition-all flex items-center justify-center gap-2 group"
+            className="h-9 px-3.5 rounded-lg bg-transparent hover:bg-white/10 border border-dashed border-white/40 hover:border-white text-white text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5 group"
           >
-            <Layers className="w-4 h-4 text-[#07DFFF] group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-semibold">
-              Daftar Layanan
-            </span>
+            <Layers className="w-3.5 h-3.5 text-[#07DFFF]" />
+            <span>Daftar Layanan</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </Link>
         </div>
 
         {/* WhatsApp direct help */}
         <div className="pt-4">
           <a
-            href="https://wa.me/6283111030309?text=Halo%20Mas%20Julhan,%20saya%20menemukan%20broken%20link%20di%20website%20Anda."
+            href={buildWhatsAppUrl(
+              "Halo Mas Julhan, saya menemukan broken link di website Anda."
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs font-medium text-[#71717a] hover:text-[#07DFFF] transition-colors"

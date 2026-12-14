@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, HTMLMotionProps } from "framer-motion";
+import { m, HTMLMotionProps } from "framer-motion";
 
 interface MotionFadeInProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
@@ -43,7 +43,7 @@ export function MotionFadeIn({
   const offset = getInitialOffset();
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once, amount }}
@@ -56,7 +56,7 @@ export function MotionFadeIn({
       {...props}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

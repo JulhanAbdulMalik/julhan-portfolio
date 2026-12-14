@@ -75,7 +75,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Membangun sistem informasi manajemen perkuliahan skala universitas dengan aktif mengelola ±1.400–1.500+ kelas (Daring, Luring, Bimbingan) dari 28+ Program Studi di 7 Fakultas, dengan auto-generate ±22.000–25.500+ baris data sesi monitoring, ±310+ dosen, dan ±350+ mata kuliah aktif.",
     descriptionEn:
       "An enterprise university lecture monitoring management system actively managing ±1,400–1,500+ classes across 28+ Study Programs in 7 Faculties, auto-generating ±22,000–25,500+ session logs, ±310+ lecturers, and ±350+ active courses.",
-    image: "/images/projects/cdu-portal.png",
+    image: "/images/projects/cdu-portal.webp",
     techStack: [
       "Next.js 16 App Router",
       "React 19",
@@ -169,7 +169,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Platform agritech full-stack yang menghubungkan petani dan pembeli dengan fitur Rencana Tanam (stok real-time), Kebutuhan Hasil Panen, dan Marketplace berbasis konsep Supply Chain Management (SCM). Dikembangkan untuk aplikasi Android (Flutter/Dart) dan website (React.js + Vite) dari satu backend RESTful API (Express.js + PostgreSQL) dengan Firebase Auth, teruji UAT bersama 31 pengguna nyata, serta resmi tersedia di Google Play Store.",
     descriptionEn:
       "A full-stack agritech platform connecting farmers and buyers featuring Planting Plan (real-time stock), Harvest Demand, and an SCM-based marketplace. Built across Android (Flutter/Dart) and Web (React.js + Vite) powered by a unified Express.js & PostgreSQL REST API with Firebase Auth, validated through UAT with 31 real users, and published on Google Play Store.",
-    image: "/images/projects/panenkita.png",
+    image: "/images/projects/panenkita.webp",
     techStack: [
       "Flutter",
       "Dart",
@@ -258,7 +258,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Membangun sistem web full-stack end-to-end: customer storefront (pemesanan, galeri, testimoni) dan admin dashboard (inventaris, pembayaran Bank/QRIS dinamis, analitik omset bisnis menggunakan Recharts). Didukung Next.js 16 App Router, React 19, TypeScript 5, Supabase RLS, Cloudinary CDN, serta dual-language i18n.",
     descriptionEn:
       "An end-to-end full-stack web application: customer storefront (booking, gallery, testimonials) and admin dashboard (inventory, dynamic Bank/QRIS payments, revenue analytics with Recharts). Powered by Next.js 16 App Router, React 19, TypeScript 5, Supabase RLS, Cloudinary CDN, and dual-language i18n.",
-    image: "/images/projects/yuwanyie-picnic.png",
+    image: "/images/projects/yuwanyie-picnic.webp",
     techStack: [
       "Next.js 16 App Router",
       "React 19",
@@ -347,7 +347,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Membangun landing page game edukasi 'Bhumi' (Android & Windows) dengan UI immersive kolaborasi lintas institusi bersama dosen Universitas Nusa Putra & Universitas Negeri Padang. Game menjangkau 1.000+ pengguna aktif dengan rating 4.8/5.",
     descriptionEn:
       "Engineered the official landing page for the educational game 'Bhumi' (Android & Windows) with an immersive UI, built in cross-institutional collaboration with faculty researchers from Universitas Nusa Putra and Universitas Negeri Padang. The game reached 1,000+ active users with a 4.8/5 rating.",
-    image: "/images/projects/bhumi.png",
+    image: "/images/projects/bhumi.webp",
     techStack: [
       "HTML5",
       "Tailwind CSS",
@@ -425,7 +425,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Forum diskusi interaktif dengan fitur like/dislike/komentar, Redux sebagai state management terpusat, Storybook untuk dokumentasi komponen sesuai standar React Expert level (Dicoding).",
     descriptionEn:
       "An interactive discussion forum web app featuring like/dislike/comments, centralized Redux state management, isolated component documentation via Storybook, and automated testing conforming to Dicoding's React Expert level standard.",
-    image: "/images/projects/discussion-forum.png",
+    image: "/images/projects/discussion-forum.webp",
     techStack: [
       "React.js",
       "Redux Toolkit",

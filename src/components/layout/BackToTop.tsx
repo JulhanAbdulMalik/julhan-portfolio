@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -18,7 +18,7 @@ export function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
@@ -28,7 +28,7 @@ export function BackToTop() {
           className="fixed bottom-8 right-6 z-40 w-10 h-10 rounded-md bg-[#020c24] border border-[#007FA1]/50 text-white hover:bg-[#007FA1] flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg"
         >
           <ArrowUp className="w-4 h-4" />
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

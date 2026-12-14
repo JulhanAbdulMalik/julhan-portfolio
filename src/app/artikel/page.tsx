@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   BookOpen,
   Search,
+  ArrowLeft,
   ArrowUpRight,
   Eye,
   Calendar,
@@ -14,6 +15,28 @@ import {
   FolderGit2,
 } from "lucide-react";
 import { blogPosts, blogCategories } from "@/data/blogData";
+import { buildWhatsAppUrl } from "@/data/navigation";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const articleListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Beranda",
+      item: "https://julhan.my.id",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Artikel",
+      item: "https://julhan.my.id/artikel",
+    },
+  ],
+};
 
 export default function ArticleListPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -49,6 +72,7 @@ export default function ArticleListPage() {
 
   return (
     <div className="w-full min-h-screen bg-white text-[#000519]">
+      <JsonLd data={articleListJsonLd} />
       
       {/* ════════════════════════════════════════════════════════════════
           SECTION 1: DARK BLUEPRINT HERO HEADER (Siku 90° Dark wpu.id)
@@ -56,7 +80,7 @@ export default function ArticleListPage() {
       ════════════════════════════════════════════════════════════════ */}
       <section
         id="hero"
-        className="pt-24 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
+        className="pt-24 sm:pt-28 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
       >
         {/* Soft Atmospheric Glow */}
         <div
@@ -67,42 +91,57 @@ export default function ArticleListPage() {
         />
 
         {/* Unified Table Container */}
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-t border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
           
-          {/* Spacer Row Awal Header */}
-          <div
-            className="w-full border-b border-dashed border-white/15 h-[60px] lg:h-[80px]"
-            aria-hidden="true"
-          />
+          {/* Bar Navigasi & Breadcrumb (Golden Master: min-h 48px / 64px) */}
+          <div className="px-6 sm:px-8 lg:px-12 py-2.5 min-h-[48px] lg:min-h-[64px] border-b border-dashed border-white/15 flex flex-wrap items-center justify-between gap-3 bg-[#000519]">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa] hover:text-[#07DFFF] transition-colors group"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              <span>Kembali ke Beranda</span>
+            </Link>
+
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[#a1a1aa]"
+            >
+              <Link href="/" className="hover:text-white transition-colors">
+                Beranda
+              </Link>
+              <span className="text-white/30">/</span>
+              <span className="text-white font-medium">Artikel</span>
+            </nav>
+          </div>
 
           {/* Header Content */}
-          <div className="p-8 sm:p-10 lg:p-14 xl:p-16 border-b border-dashed border-white/15 space-y-6">
+          <div className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-white/15 space-y-6">
             <div className="space-y-4 w-full">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
-                <BookOpen className="w-3.5 h-3.5 text-[#07DFFF]" />
-                <span> Knowledge Base &amp; Software Engineering Articles</span>
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
+                <BookOpen className="w-3 h-3 text-[#07DFFF]" />
+                <span>Knowledge Base &amp; Software Engineering Articles</span>
               </div>
 
-              <h1 className="text-[2rem] sm:text-[2.8rem] lg:text-[3.5rem] xl:text-[4rem] font-semibold text-white leading-[1.08] tracking-[-0.03em] w-full">
-                Catatan arsitektur,{" "}
-                <br />
-                <span className="text-[#07DFFF]">
+              <h1 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-white leading-[1.18] tracking-[-0.025em] w-full max-w-none">
+                <span className="block">Catatan arsitektur,</span>
+                <span className="block text-[#07DFFF]">
                   tips coding &amp; studi kasus praktis.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
+              <p className="text-sm sm:text-[15px] text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
                 Kumpulan artikel teknis mendalam tentang pemilihan tech stack modern, clean code, performa sistem web berskala besar, serta intisari dari pengalaman me-review 258+ submission pemrograman developer.
               </p>
             </div>
 
             {/* Metric / Key Commitments Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-dashed border-white/15">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-dashed border-white/15">
               <div>
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Total Publikasi
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   {blogPosts.length} Artikel Spesialisasi
                 </span>
               </div>
@@ -110,7 +149,7 @@ export default function ArticleListPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Fokus Materi
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   Next.js, Flutter, Clean Code
                 </span>
               </div>
@@ -118,7 +157,7 @@ export default function ArticleListPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Rekam Jejak Review
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   258+ Submission Kode
                 </span>
               </div>
@@ -126,7 +165,7 @@ export default function ArticleListPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Akses Baca
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-[#07DFFF]">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   100% Terbuka &amp; Praktis
                 </span>
               </div>
@@ -135,7 +174,7 @@ export default function ArticleListPage() {
 
           {/* Spacer Row Akhir Header */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -150,16 +189,16 @@ export default function ArticleListPage() {
         id="articles"
         className="pt-0 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-[#000519] relative bg-white border-b border-dashed border-neutral-300"
       >
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-neutral-300 bg-white rounded-none shadow-none">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-neutral-300 bg-white rounded-none shadow-none">
           
           {/* Spacer Row Awal Katalog */}
           <div
-            className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+            className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
           {/* ── Toolbar: Search & Category Filter Bar (Siku 90° Presisi) ── */}
-          <div className="p-6 sm:p-8 lg:p-10 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+          <div className="px-6 sm:px-8 lg:px-12 py-6 sm:py-7 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
             {/* Search Input Box */}
             <div className="relative w-full lg:w-[360px] shrink-0">
               <Search className="w-4 h-4 text-[#71717a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -225,16 +264,16 @@ export default function ArticleListPage() {
                 return (
                   <article
                     key={post.id}
-                    className={`p-6 sm:p-7 lg:p-8 flex flex-col justify-between space-y-6 bg-white hover:bg-[#fafafa]/80 transition-colors group border-b border-dashed border-neutral-300 ${
-                      isLastItem ? "border-b-0" : ""
+                    className={`p-6 sm:p-7 lg:p-8 flex flex-col justify-between space-y-6 bg-white hover:bg-[#fafafa]/80 transition-colors group border-dashed border-neutral-300 ${
+                      isLastItem ? "border-b-0" : "border-b"
                     } ${
-                      isLastColLg ? "lg:border-r-0" : "lg:border-r border-dashed border-neutral-300"
+                      isLastColMd ? "md:border-r-0" : "md:border-r"
                     } ${
-                      isLastColMd ? "md:border-r-0" : "md:border-r border-dashed border-neutral-300"
+                      isBottomRowMd ? "md:border-b-0" : "md:border-b"
                     } ${
-                      isBottomRowLg ? "lg:border-b-0" : ""
+                      isLastColLg ? "lg:border-r-0" : "lg:border-r"
                     } ${
-                      isBottomRowMd ? "md:border-b-0" : ""
+                      isBottomRowLg ? "lg:border-b-0" : "lg:border-b"
                     }`}
                   >
                     <div className="space-y-5">
@@ -342,18 +381,35 @@ export default function ArticleListPage() {
                 );
               })}
 
-              {/* Blueprint Empty Grid Cells saat artikel masih 1 untuk menjaga simetri 3 kolom */}
-              {filteredPosts.length === 1 && (
-                <>
-                  <div className="hidden md:flex flex-col items-center justify-center p-8 text-center bg-[#fafafa]/30 border-r border-dashed border-neutral-300 min-h-[380px] space-y-2.5">
+              {/* Blueprint Empty Grid Cells di baris terakhir desktop (3 kolom) agar garis grid tetap simetris penuh */}
+              {Array.from({ length: (3 - (filteredPosts.length % 3)) % 3 }).map(
+                (_, emptyIdx, arr) => (
+                  <div
+                    key={`empty-lg-${emptyIdx}`}
+                    className={`hidden lg:flex flex-col items-center justify-center p-8 text-center bg-[#fafafa]/30 border-dashed border-neutral-300 min-h-[380px] space-y-2.5 select-none ${
+                      emptyIdx < arr.length - 1 ? "border-r" : ""
+                    }`}
+                  >
                     <span className="text-[11px] font-semibold text-[#a1a1aa] uppercase tracking-wider">
                       Segera Hadir
                     </span>
                     <p className="text-xs text-[#a1a1aa] max-w-[220px] leading-relaxed">
-                      Artikel teknis dan dokumentasi arsitektur sistem berikutnya sedang disusun.
+                      Artikel teknis dan panduan digitalisasi bisnis berikutnya sedang disusun.
                     </p>
                   </div>
-                </>
+                )
+              )}
+
+              {/* Blueprint Empty Grid Cell khusus tablet (2 kolom) saat jumlah artikel ganjil */}
+              {filteredPosts.length % 2 === 1 && (
+                <div className="hidden md:flex lg:hidden flex-col items-center justify-center p-8 text-center bg-[#fafafa]/30 min-h-[380px] space-y-2.5 select-none">
+                  <span className="text-[11px] font-semibold text-[#a1a1aa] uppercase tracking-wider">
+                    Segera Hadir
+                  </span>
+                  <p className="text-xs text-[#a1a1aa] max-w-[220px] leading-relaxed">
+                    Artikel teknis dan panduan digitalisasi bisnis berikutnya sedang disusun.
+                  </p>
+                </div>
               )}
             </div>
           ) : (
@@ -374,15 +430,15 @@ export default function ArticleListPage() {
                   setSearchQuery("");
                   setSelectedCategory("All");
                 }}
-                className="px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#007FA1] text-white hover:bg-[#006b88] transition-colors cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center h-9 px-3.5 sm:px-4 rounded-lg text-xs font-semibold bg-[#007FA1] text-white hover:bg-[#006b88] transition-all duration-200 cursor-pointer shadow-xs"
               >
                 Reset Semua Filter
               </button>
             </div>
           )}
 
-          {/* ── Row 3: Bottom Consultation Callout Bar (wpu.id style) ── */}
-          <div className="p-6 sm:p-8 lg:p-10 border-b border-dashed border-neutral-300 bg-[#fafafa]/50 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          {/* ── Row 3: Bottom Consultation Callout Bar (Golden Master Strip) ── */}
+          <div className="px-6 sm:px-8 lg:px-12 py-7 sm:py-8 border-b border-dashed border-neutral-300 bg-[#fafafa]/50 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
             <div className="space-y-1">
               <span className="text-[10px] font-semibold uppercase tracking-wider text-[#007FA1] block">
                 DISKUSI &amp; KOLABORASI TEKNIS
@@ -392,33 +448,35 @@ export default function ArticleListPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <a
-                href={`https://wa.me/6283111030309?text=${encodeURIComponent(
-                  "Halo Mas Julhan, saya baru membaca artikel di website Anda dan ingin berdiskusi teknis."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm group"
-              >
-                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span>Diskusi via WhatsApp</span>
-                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 shrink-0">
               <Link
                 href="/#portfolio"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-xs sm:text-sm font-semibold text-[#000519] transition-all shadow-xs group"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-xs font-semibold text-[#000519] transition-all duration-200 group"
               >
-                <FolderGit2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#71717a]" />
+                <FolderGit2 className="w-3.5 h-3.5 text-[#52525b] group-hover:text-[#000519] transition-colors" />
                 <span>Lihat Portfolio</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </Link>
+
+              <a
+                href={buildWhatsAppUrl(
+                  "Halo Mas Julhan, saya baru membaca artikel di website Anda dan ingin berdiskusi teknis."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("article_list_cta", "general")}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold transition-all duration-200 shadow-xs group"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Diskusi via WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </a>
             </div>
           </div>
 
           {/* Spacer Row Akhir Katalog */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 

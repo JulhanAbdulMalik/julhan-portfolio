@@ -13,15 +13,17 @@ import {
   GitBranch,
   Database,
   Scale,
-  Server,
   FileText,
 } from "lucide-react";
 import { socialLinks } from "@/data/navigation";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi & Legalitas Sistem | Julhan Abdul Malik",
+  title: "Kebijakan Privasi & Legalitas Sistem",
   description:
     "Komitmen perlindungan privasi data klien, kerahasiaan NDA resmi, kepemilikan mutlak source code, dan etika keamanan sistem pengembangan web serta aplikasi mobile.",
+  alternates: {
+    canonical: "https://julhan.my.id/privacy",
+  },
   keywords: [
     "Kebijakan Privasi Julhan Abdul Malik",
     "NDA Software Engineer",
@@ -123,7 +125,7 @@ export default function PrivacyPage() {
       ════════════════════════════════════════════════════════════════ */}
       <section
         id="hero"
-        className="pt-24 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
+        className="pt-24 sm:pt-28 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
       >
         {/* Soft Ambient Glow */}
         <div
@@ -134,45 +136,45 @@ export default function PrivacyPage() {
           }}
         />
 
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-t border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
           
-          {/* ── Breadcrumb & Navigation Bar (Siku 90° Presisi, Langsung di Baris Awal Tanpa Spasi Kosong) ── */}
-          <div className="p-4 sm:p-6 lg:p-7 border-b border-dashed border-white/15 flex items-center justify-between text-xs text-[#a1a1aa] bg-[#000519]">
+          {/* ── Breadcrumb & Navigation Bar (Golden Master: min-h 48px / 64px) ── */}
+          <div className="px-6 sm:px-8 lg:px-12 py-2.5 min-h-[48px] lg:min-h-[64px] border-b border-dashed border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-[#a1a1aa] bg-[#000519]">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-medium hover:text-[#07DFFF] transition-colors group cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold hover:text-[#07DFFF] transition-colors group cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#07DFFF] group-hover:-translate-x-0.5 transition-transform" />
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
               <span>Kembali ke Beranda</span>
             </Link>
 
-            <div className="flex items-center gap-2 text-xs">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs">
               <Link href="/" className="hover:text-white transition-colors">
                 Beranda
               </Link>
-              <span className="text-[#71717a]">/</span>
-              <span className="text-[#07DFFF] font-medium">
+              <span className="text-white/30">/</span>
+              <span className="text-white font-medium">
                 Kebijakan Privasi &amp; Legalitas
               </span>
-            </div>
+            </nav>
           </div>
 
-          {/* ── Main Hero Title & Lead Description ── */}
-          <div className="p-8 sm:p-10 lg:p-14 xl:p-16 border-b border-dashed border-white/15 space-y-6">
+          {/* ── Main Hero Title & Lead Description (Golden Master Standard) ── */}
+          <div className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-white/15 space-y-6">
             <div className="space-y-4 w-full">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#07DFFF]" />
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
+                <ShieldCheck className="w-3 h-3 text-[#07DFFF]" />
                 <span>Kebijakan Privasi &amp; Legalitas Sistem</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.6rem] font-semibold text-white leading-[1.2] tracking-tight">
-                Komitmen Privasi, Keamanan &amp;{" "}
-                <span className="text-[#07DFFF]">
+              <h1 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-white leading-[1.18] tracking-[-0.025em] w-full max-w-none">
+                <span className="block">Komitmen Privasi, Keamanan &amp;</span>
+                <span className="block text-[#07DFFF]">
                   Kerahasiaan Data Klien.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
+              <p className="text-sm sm:text-[15px] text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
                 Transparansi penuh mengenai etika perlindungan data bisnis, kerahasiaan skema sistem, kepemilikan mutlak source code tanpa vendor lock-in, dan komitmen penandatanganan Non-Disclosure Agreement (NDA) resmi.
               </p>
             </div>
@@ -192,7 +194,7 @@ export default function PrivacyPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Fasilitas NDA
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-emerald-400 block mt-1">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   Tersedia untuk Korporat / Startup
                 </span>
               </div>
@@ -210,13 +212,15 @@ export default function PrivacyPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Status Dokumen
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-[#07DFFF] block mt-1">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   Versi 2.4 • {lastUpdated}
                 </span>
               </div>
             </div>
           </div>
 
+          {/* Spacer Row Akhir Header (Golden Master: 48px / 64px) */}
+          <div className="w-full h-[48px] lg:h-[64px]" aria-hidden="true" />
         </div>
       </section>
 
@@ -229,12 +233,12 @@ export default function PrivacyPage() {
           
           {/* Spacer Row Awal Konten */}
           <div
-            className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+            className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
           {/* Section Divider Bar */}
-          <div className="p-6 sm:p-8 lg:p-10 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="px-6 sm:px-8 lg:px-12 py-6 sm:py-7 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007FA1] block">
                 KLAUSUL &amp; KEBIJAKAN UTAMA
@@ -313,41 +317,42 @@ export default function PrivacyPage() {
           </div>
 
           {/* ── Call to Action Bar (Siku 90° Presisi Sesuai Halaman Utama) ── */}
-          <div className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-neutral-300 bg-[#f8fafc] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="px-6 sm:px-8 lg:px-12 py-7 sm:py-8 border-b border-dashed border-neutral-300 bg-[#f8fafc] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/20 w-fit">
-                <FileText className="w-3.5 h-3.5 text-[#007FA1]" />
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/20 w-fit">
+                <FileText className="w-3 h-3 text-[#007FA1]" />
                 <span>Kesepakatan Kerja Sama Resmi</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-semibold text-[#000519] tracking-tight leading-snug">
+              <h3 className="text-base sm:text-lg font-semibold text-[#000519] tracking-tight leading-snug">
                 Siap memulai proyek dengan rasa aman, legalitas jelas &amp; transparansi penuh?
               </h3>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <Link
+                href="/#contact"
+                className="h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-[#000519] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 group cursor-pointer"
+              >
+                <span>Formulir Kontak Proyek</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </Link>
               <a
                 href={socialLinks.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-xs group/btn cursor-pointer"
+                className="h-9 px-3.5 sm:px-4 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 shadow-xs group cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5" />
                 <span>Konsultasi via WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </a>
-              <Link
-                href="/#contact"
-                className="px-5 py-3 rounded-lg bg-white border border-neutral-300 hover:bg-neutral-100 text-[#000519] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
-              >
-                <span>Formulir Kontak Proyek</span>
-              </Link>
             </div>
           </div>
 
-          {/* Spacer Row Akhir (Breathing Room) */}
+          {/* Spacer Row Akhir (Golden Master: 48px / 64px) */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 

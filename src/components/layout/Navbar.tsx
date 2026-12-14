@@ -3,13 +3,12 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon, CredlyIcon } from "@/components/ui/Icons";
 import { navItems, socialLinks } from "@/data/navigation";
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
   const [isInsideHero, setIsInsideHero] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,9 +27,6 @@ export function Navbar() {
         heroEl && (isFullDarkPage || currentScrollY < (heroEl.offsetHeight - 80))
       );
       setIsInsideHero(isHeroActive);
-
-      // Status scrolled jika lewat dari 20px
-      setScrolled(currentScrollY > 20);
 
       // Logika Smart Auto-Hide: Scroll ke bawah sembunyi, scroll ke atas muncul
       if (currentScrollY > lastScrollY && currentScrollY > 70) {
@@ -75,9 +71,6 @@ export function Navbar() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
-
-  // Tema Gelap jika berada di Section 1 (Hero) atau saat Menu Overlay terbuka
-  const isDarkCanvas = isInsideHero || menuOpen;
 
   return (
     <>
@@ -154,7 +147,7 @@ export function Navbar() {
         {menuOpen && (
           <>
             {/* 1. Backdrop Gelap Transparan di Sisi Kiri (Klik untuk menutup drawer) */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -165,7 +158,7 @@ export function Navbar() {
             />
 
             {/* 2. Drawer Menu Setengah Halaman (Liquid Glass Kanan) */}
-            <motion.div
+            <m.div
               data-lenis-prevent
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -239,10 +232,10 @@ export function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/80 hover:bg-white border border-dashed border-[#007FA1]/40 hover:border-[#007FA1] text-xs sm:text-sm font-semibold text-[#007FA1] transition-all duration-200 group shadow-sm"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-xs font-semibold text-[#000519] transition-all duration-200 group"
                   >
                     <span>Mulai Diskusi via WhatsApp</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#007FA1] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                   </Link>
 
                   {/* Direct Contacts */}
@@ -297,7 +290,7 @@ export function Navbar() {
                 </div>
                 <span className="text-[10px] text-[#71717a]">Tekan ESC untuk menutup</span>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>

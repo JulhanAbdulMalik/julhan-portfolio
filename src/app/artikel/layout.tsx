@@ -1,16 +1,28 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Artikel Rekayasa Web & Clean Code | Julhan Abdul Malik",
+  title: "Artikel Rekayasa Web, Tech Stack & Digitalisasi Bisnis",
   description:
-    "Catatan arsitektur, panduan tech stack modern, dan tips praktis rekayasa perangkat lunak dari pengalaman me-review 258+ submission kode developer.",
+    "Panduan praktis memilih tech stack website bisnis, arsitektur Next.js & Flutter, estimasi biaya pembuatan website, dan tips clean code dari pengalaman review 258+ proyek.",
   keywords: [
     "Artikel Programming Indonesia",
+    "Panduan Website Bisnis",
     "Tips Clean Code React",
     "Panduan Next.js App Router",
     "Reviewer Dicoding Indonesia",
     "Arsitektur Web Modern",
   ],
+  alternates: {
+    canonical: "https://julhan.my.id/artikel",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "https://julhan.my.id/artikel",
+    title: "Artikel Rekayasa Web & Digitalisasi Bisnis | Julhan A Malik",
+    description:
+      "Panduan arsitektur web modern, pemilihan tech stack bisnis & UMKM, hingga strategi digitalisasi sistem.",
+  },
 };
 
 export default function ArticleLayout({

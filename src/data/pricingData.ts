@@ -38,7 +38,7 @@ export const maintenancePlans: PricingPlan[] = [
       "Monitoring Status Uptime Server 24/7",
       "Penanganan Bug & Kendala Error Server Standar",
     ],
-    note: "Jauh lebih hemat daripada merekrut staf IT khusus. Mengelola server dan domain membutuhkan keahlian teknis—serahkan pemeliharaannya kepada tim IT kami agar website Anda selalu aktif dan aman.",
+    note: "Jauh lebih hemat daripada merekrut staf IT khusus. Mengelola server dan domain membutuhkan keahlian teknis, jadi serahkan pemeliharaannya kepada tim IT kami agar website Anda selalu aktif dan aman.",
     ctaText: "Pilih Starter Care",
     waMessage: "Halo Julhan & Tim, saya tertarik berlangganan Starter Care (Rp 785.000/bln) untuk pemeliharaan website.",
   },

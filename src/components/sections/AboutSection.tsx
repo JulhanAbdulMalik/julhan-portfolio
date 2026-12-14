@@ -7,6 +7,7 @@ import { socialLinks } from "@/data/navigation";
 import { LinkedinIcon, GithubIcon, CredlyIcon } from "@/components/ui/Icons";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 import { TechLogoSlider } from "@/components/sections/TechLogoSlider";
+import { trackCvDownload } from "@/lib/analytics";
 
 export function AboutSection() {
   return (
@@ -15,14 +16,13 @@ export function AboutSection() {
       className="pt-0 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-[#000519] relative bg-white border-b border-dashed border-neutral-300"
     >
       {/* ── Main Unified Architectural Grid Table (Kotak Siku 90° + Garis Strip Putus-Putus / wpu.id 1:1) ── */}
-      <div className="max-w-[84rem] mx-auto w-full border border-dashed border-neutral-300 bg-white rounded-none shadow-none">
+      <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-neutral-300 bg-white rounded-none shadow-none">
         
         {/* ════════════════════════════════════════════════════════════════
-            ROW 0: Top Spacer Row (Baris Margin Kosong di Awal Section 2)
-            Memberikan ruang napas (breathing room) di awal section tanpa garis tengah
+            ROW 0: Top Spacer Row (Golden Master: 48px mobile / 64px desktop)
         ════════════════════════════════════════════════════════════════ */}
         <div
-          className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+          className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
           aria-hidden="true"
         />
 
@@ -37,22 +37,21 @@ export function AboutSection() {
             delay={0.05}
             className="lg:col-span-8 p-8 sm:p-10 lg:p-12 xl:p-14 lg:border-r border-dashed border-neutral-300 flex flex-col justify-center space-y-5 sm:space-y-6"
           >
-            <div className="space-y-3.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
-                <User className="w-3.5 h-3.5 text-[#007FA1]" />
+            <div className="space-y-4 w-full">
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
+                <User className="w-3 h-3 text-[#007FA1]" />
                 <span>About Me</span>
               </div>
 
-              <h2 className="text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] font-semibold text-[#000519] leading-[1.12] tracking-[-0.03em]">
-                Membangun solusi digital{" "}
-                <br className="hidden sm:inline" />
-                <span className="text-[#007FA1]">
+              <h2 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-[#000519] leading-[1.18] tracking-[-0.025em] w-full max-w-none">
+                <span className="block">Membangun solusi digital</span>
+                <span className="block text-[#007FA1]">
                   untuk bisnis nyata.
                 </span>
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[#52525b] leading-relaxed font-normal max-w-2xl">
+            <p className="text-sm sm:text-[15px] text-[#52525b] leading-relaxed font-normal w-full max-w-none">
               Julhan Abdul Malik adalah seorang Software Engineer berbasis di Sukabumi, Jawa Barat. Bersama tim software engineer, kami mendevelop sistem web scalable dan aplikasi mobile cross-platform (Next.js &amp; Flutter) dengan arsitektur clean code, optimasi database, serta infrastruktur cloud modern untuk menghadirkan solusi digital yang high-performance, aman, dan siap mendukung pertumbuhan bisnis maupun instansi nyata.
             </p>
           </MotionFadeIn>
@@ -152,7 +151,7 @@ export function AboutSection() {
 
               {/* Nama Penulis Bergaya Italic (Tanpa Foto & Tanpa Status) */}
               <p className="text-sm font-semibold text-[#18181b] italic pt-1">
-                — Julhan Abdul Malik
+                - Julhan Abdul Malik
               </p>
             </div>
           </MotionFadeIn>
@@ -196,6 +195,7 @@ export function AboutSection() {
               download="CV_Julhan_Abdul_Malik_ATS.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCvDownload("ATS")}
               className="py-2 px-3 sm:py-2.5 sm:px-4 flex items-center justify-between gap-2 hover:bg-[#020c24] text-white transition-all duration-200 group cursor-pointer"
               title="Unduh CV Format ATS (Ramah Sistem Rekrutmen)"
             >
@@ -216,6 +216,7 @@ export function AboutSection() {
               download="CV_Julhan_Abdul_Malik_Design.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCvDownload("Design")}
               className="py-2 px-3 sm:py-2.5 sm:px-4 flex items-center justify-between gap-2 hover:bg-[#020c24] text-white transition-all duration-200 group cursor-pointer"
               title="Unduh CV Format Desain Kreatif & Visual"
             >
@@ -286,20 +287,20 @@ export function AboutSection() {
           className="p-8 sm:p-10 lg:p-12 border-b border-dashed border-neutral-300 flex flex-col justify-center space-y-4 sm:space-y-5"
         >
           {/* Bagian Atas: Badge + Judul */}
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#007FA1]" />
+          <div className="space-y-3.5 w-full">
+            <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
+              <ShieldCheck className="w-3 h-3 text-[#007FA1]" />
               <span>Professional Standards</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#000519] tracking-tight">
+            <h3 className="text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-[#000519] leading-[1.2] tracking-[-0.025em] w-full max-w-none">
               Prinsip kerja yang{" "}
               <span className="text-[#007FA1]">kami pegang.</span>
             </h3>
           </div>
 
           {/* Bagian Bawah: Deskripsi */}
-          <p className="text-sm sm:text-base text-[#52525b] leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed font-normal w-full max-w-none">
             Komitmen kami bersama tim untuk memastikan setiap aplikasi yang dibangun bekerja dengan baik, aman, dan mudah dirawat dalam jangka panjang.
           </p>
         </MotionFadeIn>
@@ -351,11 +352,10 @@ export function AboutSection() {
         </div>
 
         {/* ════════════════════════════════════════════════════════════════
-            ROW 7: Bottom Spacer Row (Baris Margin Kosong di Akhir Section 2)
-            Memberikan ruang napas (breathing room) di akhir section tanpa garis tengah
+            ROW 7: Bottom Spacer Row (Golden Master: 48px mobile / 64px desktop)
         ════════════════════════════════════════════════════════════════ */}
         <div
-          className="w-full border-t border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+          className="w-full border-t border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
           aria-hidden="true"
         />
 

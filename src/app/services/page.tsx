@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import Link from "next/link";
 import {
   Layers,
   Clock,
+  ArrowLeft,
   ArrowUpRight,
   ArrowRight,
   MessageCircle,
@@ -12,8 +14,6 @@ import {
   GraduationCap,
   CheckCircle2,
   Sparkles,
-  Info,
-  X,
   ShieldCheck,
   Headphones,
   Check,
@@ -24,34 +24,79 @@ import {
   servicesList,
   schoolPartnershipProgram,
   servicesFAQs,
-  type ServiceDetail,
 } from "@/data/servicesData";
 import { maintenancePlans } from "@/data/pricingData";
+import { getNicheSlugByServiceId } from "@/data/nicheServicesData";
+import { buildWhatsAppUrl } from "@/data/navigation";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
-import { motion, AnimatePresence } from "framer-motion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { m, AnimatePresence } from "framer-motion";
+
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Beranda",
+          item: "https://julhan.my.id",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Layanan & Harga",
+          item: "https://julhan.my.id/services",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "Jasa Pembuatan Website Premium & Aplikasi Mobile",
+      provider: {
+        "@type": "ProfessionalService",
+        "@id": "https://julhan.my.id/#business",
+        name: "Julhan A Malik",
+        url: "https://julhan.my.id",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Katalog Layanan Web & Aplikasi Mobile",
+        itemListElement: servicesList.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.titleId,
+            description: service.shortDescId,
+          },
+          priceCurrency: "IDR",
+          description: service.price,
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: servicesFAQs.map((faq) => ({
+        "@type": "Question",
+        name: faq.qId,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.aId,
+        },
+      })),
+    },
+  ],
+};
 
 export default function ServicesPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [selectedService, setSelectedService] = useState<ServiceDetail | null>(null);
-
-  // Lock body scroll and listen for Escape key when modal is open
-  useEffect(() => {
-    if (selectedService) {
-      document.body.style.overflow = "hidden";
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          setSelectedService(null);
-        }
-      };
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        document.body.style.overflow = "unset";
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-    } else {
-      document.body.style.overflow = "unset";
-    }
-  }, [selectedService]);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -59,6 +104,7 @@ export default function ServicesPage() {
 
   return (
     <div className="w-full min-h-screen bg-white text-[#000519]">
+      <JsonLd data={servicesJsonLd} />
       
       {/* ════════════════════════════════════════════════════════════════
           SECTION 1: DARK HEADER (Siku 90° Dark Blueprint wpu.id)
@@ -66,7 +112,7 @@ export default function ServicesPage() {
       ════════════════════════════════════════════════════════════════ */}
       <section
         id="hero"
-        className="pt-24 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
+        className="pt-24 sm:pt-28 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-white relative bg-[#000519] border-b border-dashed border-white/15 overflow-hidden"
       >
         {/* Soft Atmospheric Glow */}
         <div
@@ -77,42 +123,61 @@ export default function ServicesPage() {
         />
 
         {/* Unified Table Container */}
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-t border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
           
-          {/* Spacer Row Awal Header */}
-          <div
-            className="w-full border-b border-dashed border-white/15 h-[60px] lg:h-[80px]"
-            aria-hidden="true"
-          />
+          {/* Bar Navigasi & Breadcrumb (Golden Master: min-h 48px / 64px) */}
+          <MotionFadeIn
+            direction="up"
+            delay={0.03}
+            className="px-6 sm:px-8 lg:px-12 py-2.5 min-h-[48px] lg:min-h-[64px] border-b border-dashed border-white/15 flex flex-wrap items-center justify-between gap-3 bg-[#000519]"
+          >
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa] hover:text-[#07DFFF] transition-colors group"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              <span>Kembali ke Beranda</span>
+            </Link>
+
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[#a1a1aa]"
+            >
+              <Link href="/" className="hover:text-white transition-colors">
+                Beranda
+              </Link>
+              <span className="text-white/30">/</span>
+              <span className="text-white font-medium">Layanan</span>
+            </nav>
+          </MotionFadeIn>
 
           {/* Header Content */}
-          <div className="p-8 sm:p-10 lg:p-14 xl:p-16 border-b border-dashed border-white/15 space-y-6">
+          <div className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-white/15 space-y-6">
             <MotionFadeIn direction="up" delay={0.05} className="space-y-4 w-full">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
-                <Layers className="w-3.5 h-3.5 text-[#07DFFF]" />
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
+                <Layers className="w-3 h-3 text-[#07DFFF]" />
                 <span>Software Services &amp; Engineering Catalog</span>
               </div>
 
-              <h1 className="text-[2rem] sm:text-[2.8rem] lg:text-[3.5rem] xl:text-[4rem] font-semibold text-white leading-[1.08] tracking-[-0.03em]">
-                Solusi pengembangan digital{" "}
-                <br />
-                <span className="text-[#07DFFF]">
+              <h1 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-white leading-[1.18] tracking-[-0.025em] w-full max-w-none">
+                <span className="block">Solusi pengembangan digital</span>
+                <span className="block text-[#07DFFF]">
                   berstandar industri.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
+              <p className="text-sm sm:text-[15px] text-[#a1a1aa] leading-relaxed font-normal w-full max-w-none">
                 Dari website profil usaha, sistem pemesanan kuliner, toko online mandiri, dashboard operasional, hingga aplikasi mobile Flutter. Setiap sistem dibangun dengan standar kode bersih, performa tinggi, dan garansi resmi perbaikan bug pasca-peluncuran.
               </p>
             </MotionFadeIn>
 
             {/* Metric / Key Commitments Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-dashed border-white/15">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-dashed border-white/15">
               <MotionFadeIn direction="up" delay={0.1}>
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Total Layanan
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   {servicesList.length} Paket Spesialisasi
                 </span>
               </MotionFadeIn>
@@ -120,7 +185,7 @@ export default function ServicesPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Hak Cipta Kode Sumber
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   100% Milik Klien Penuh
                 </span>
               </MotionFadeIn>
@@ -128,7 +193,7 @@ export default function ServicesPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Masa Garansi Bug
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   30 - 90 Hari Kalender
                 </span>
               </MotionFadeIn>
@@ -136,7 +201,7 @@ export default function ServicesPage() {
                 <span className="text-[10px] text-[#71717a] uppercase tracking-wider block font-semibold">
                   Konsultasi Awal
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-[#07DFFF]">
+                <span className="text-xs sm:text-sm font-semibold text-white block mt-1">
                   100% Gratis Tanpa Komitmen
                 </span>
               </MotionFadeIn>
@@ -145,7 +210,7 @@ export default function ServicesPage() {
 
           {/* Spacer Row Akhir Header */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -160,11 +225,11 @@ export default function ServicesPage() {
         id="catalog"
         className="pt-0 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-[#000519] relative bg-white border-b border-dashed border-neutral-300"
       >
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-neutral-300 bg-white rounded-none shadow-none">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-neutral-300 bg-white rounded-none shadow-none">
           
           {/* Spacer Row Awal Katalog */}
           <div
-            className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+            className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -172,7 +237,7 @@ export default function ServicesPage() {
           <MotionFadeIn
             direction="up"
             delay={0.05}
-            className="p-6 sm:p-8 lg:p-10 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="px-6 sm:px-8 lg:px-12 py-6 sm:py-7 border-b border-dashed border-neutral-300 bg-[#fafafa]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007FA1] block">
@@ -195,6 +260,7 @@ export default function ServicesPage() {
               const isBottomRowLg = index >= 6;
               const isBottomRowMd = index >= 6;
               const isLastItem = index === servicesList.length - 1;
+              const nicheSlug = getNicheSlugByServiceId(service.id);
 
               return (
                 <MotionFadeIn
@@ -228,9 +294,18 @@ export default function ServicesPage() {
 
                     {/* Title & Short Description (Compact) */}
                     <div className="space-y-1.5">
-                      <h3 className="text-lg font-semibold text-[#000519] group-hover:text-[#007FA1] transition-colors leading-snug tracking-tight">
-                        {service.titleId}
-                      </h3>
+                      {nicheSlug ? (
+                        <Link href={`/services/${nicheSlug}`} className="block group/title">
+                          <h3 className="text-lg font-semibold text-[#000519] group-hover/title:text-[#007FA1] transition-colors leading-snug tracking-tight inline-flex items-center gap-1.5">
+                            <span>{service.titleId}</span>
+                            <ArrowUpRight className="w-4 h-4 text-[#007FA1] opacity-0 group-hover/title:opacity-100 transition-opacity shrink-0" />
+                          </h3>
+                        </Link>
+                      ) : (
+                        <h3 className="text-lg font-semibold text-[#000519] group-hover:text-[#007FA1] transition-colors leading-snug tracking-tight">
+                          {service.titleId}
+                        </h3>
+                      )}
                       <p className="text-xs text-[#52525b] leading-relaxed font-normal line-clamp-2">
                         {service.shortDescId}
                       </p>
@@ -253,15 +328,14 @@ export default function ServicesPage() {
                         ))}
                       </ul>
 
-                      {service.deliverablesId.length > 3 && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedService(service)}
+                      {service.deliverablesId.length > 3 && nicheSlug && (
+                        <Link
+                          href={`/services/${nicheSlug}`}
                           className="text-[11px] font-medium text-[#007FA1] hover:text-[#005a73] hover:underline inline-flex items-center gap-1 pt-1 cursor-pointer transition-colors"
                         >
                           <span>+{service.deliverablesId.length - 3} fitur &amp; spesifikasi lainnya</span>
                           <ArrowRight className="w-3 h-3" />
-                        </button>
+                        </Link>
                       )}
                     </div>
 
@@ -305,25 +379,25 @@ export default function ServicesPage() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedService(service)}
-                        className="px-3 py-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-[#000519] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      <Link
+                        href={nicheSlug ? `/services/${nicheSlug}` : `/services#${service.id}`}
+                        className="h-9 px-3 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-[#000519] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 group/detail cursor-pointer"
                       >
-                        <Info className="w-3.5 h-3.5 text-[#007FA1]" />
                         <span>Detail</span>
-                      </button>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover/detail:translate-x-0.5 group-hover/detail:-translate-y-0.5 transition-transform duration-200" />
+                      </Link>
                       <a
-                        href={`https://wa.me/6283111030309?text=${encodeURIComponent(
+                        href={buildWhatsAppUrl(
                           `Halo Julhan & Tim, saya ingin konsultasi mengenai layanan: ${service.titleId}`
-                        )}`}
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-2 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors group/btn text-center"
+                        onClick={() => trackWhatsAppClick("services_catalog", service.id)}
+                        className="h-9 px-3 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 shadow-xs group/btn text-center"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
-                        <span>Konsultasi Gratis</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        <span>Konsultasi</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
                       </a>
                     </div>
                   </div>
@@ -352,8 +426,8 @@ export default function ServicesPage() {
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600/10 text-emerald-700 border border-emerald-600/30 w-fit">
-                  <GraduationCap className="w-3.5 h-3.5 text-emerald-700" />
+                <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-emerald-600/10 text-emerald-700 border border-emerald-600/30 w-fit">
+                  <GraduationCap className="w-3 h-3 text-emerald-700" />
                   <span>Program Khusus Sekolah &amp; Yayasan Pendidikan</span>
                 </div>
 
@@ -391,25 +465,33 @@ export default function ServicesPage() {
                   </p>
                 </div>
 
-                <a
-                  href={`https://wa.me/6283111030309?text=${encodeURIComponent(
-                    schoolPartnershipProgram.waMessage
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition-all group"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>{schoolPartnershipProgram.ctaText}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                <div className="space-y-2">
+                  <Link
+                    href="/services/jasa-web-sekolah"
+                    className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-[#000519] text-xs font-semibold transition-all duration-200 group"
+                  >
+                    <span>Pelajari Detail Program</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl(schoolPartnershipProgram.waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("services_school_program", "school")}
+                    className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 sm:px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition-all duration-200 group"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>{schoolPartnershipProgram.ctaText}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                  </a>
+                </div>
               </div>
             </div>
           </MotionFadeIn>
 
           {/* Spacer Row Akhir Katalog Layanan */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -434,11 +516,11 @@ export default function ServicesPage() {
           }}
         />
 
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-white/15 bg-[#000519] rounded-none shadow-none relative z-10">
           
           {/* Spacer Row Awal Section 3 */}
           <div
-            className="w-full border-b border-dashed border-white/15 h-[60px] lg:h-[80px]"
+            className="w-full border-b border-dashed border-white/15 h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -449,19 +531,19 @@ export default function ServicesPage() {
             className="p-8 sm:p-10 lg:p-12 xl:p-14 border-b border-dashed border-white/15 flex flex-col justify-center space-y-4 sm:space-y-5"
           >
             <div className="space-y-3.5 w-full max-w-none">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
-                <Headphones className="w-3.5 h-3.5 text-[#07DFFF]" />
+              <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/20 text-[#07DFFF] border border-[#007FA1]/40 w-fit">
+                <Headphones className="w-3 h-3 text-[#07DFFF]" />
                 <span>Dedicated Care &amp; Virtual IT Partner</span>
               </div>
 
-              <h2 className="text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] font-semibold text-white leading-[1.12] tracking-[-0.03em] max-w-none">
-                Sistem Anda tetap aman, cepat, dan terawat{" "}
-                <span className="text-[#07DFFF]">
+              <h2 className="text-[1.6rem] sm:text-[2.1rem] lg:text-[2.5rem] xl:text-[2.75rem] font-semibold text-white leading-[1.18] tracking-[-0.025em] max-w-none">
+                <span className="block">Sistem Anda tetap aman, cepat, dan terawat</span>
+                <span className="block text-[#07DFFF]">
                   tanpa pusing urusan teknis.
                 </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed font-normal pt-1 max-w-none">
+              <p className="text-sm sm:text-[15px] text-[#a1a1aa] leading-relaxed font-normal pt-1 max-w-none">
                 Banyak bisnis kesulitan mengelola server cloud, pembaruan domain, SSL kadaluarsa, atau keamanan database setelah aplikasi selesai dibuat. Kami hadir sebagai divisi IT profesional pribadi Anda dengan biaya berlangganan yang sangat efisien dibanding merekrut staf kantor tetap.
               </p>
             </div>
@@ -578,17 +660,18 @@ export default function ServicesPage() {
                   {/* CTA Action */}
                   <div className="pt-8">
                     <a
-                      href={`https://wa.me/6283111030309?text=${encodeURIComponent(plan.waMessage)}`}
+                      href={buildWhatsAppUrl(plan.waMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full py-2.5 sm:py-3 px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-200 group ${
+                      onClick={() => trackWhatsAppClick("services_maintenance", plan.id)}
+                      className={`w-full h-9 px-3.5 sm:px-4 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 group ${
                         isPopular
-                          ? "bg-[#007FA1] hover:bg-[#009ac2] text-white shadow-sm"
-                          : "bg-transparent hover:bg-white/10 border border-dashed border-white/30 hover:border-white text-white"
+                          ? "bg-[#007FA1] hover:bg-[#006b88] text-white shadow-xs"
+                          : "bg-transparent hover:bg-white/10 border border-dashed border-white/40 hover:border-white text-white"
                       }`}
                     >
                       <span>{plan.ctaText}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                     </a>
                   </div>
                 </MotionFadeIn>
@@ -643,28 +726,29 @@ export default function ServicesPage() {
           <MotionFadeIn
             direction="up"
             delay={0.15}
-            className="p-6 sm:p-8 lg:p-10 border-b border-dashed border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-[#020c24]/30"
+            className="px-6 sm:px-8 lg:px-12 py-7 sm:py-8 border-b border-dashed border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left bg-[#020c24]/30"
           >
             <p className="text-xs sm:text-sm text-[#a1a1aa]">
               Memerlukan spesifikasi maintenance khusus atau SLA prioritas untuk instansi Anda?
             </p>
 
             <a
-              href={`https://wa.me/6283111030309?text=${encodeURIComponent(
+              href={buildWhatsAppUrl(
                 "Halo Julhan & Tim, saya ingin konsultasi mengenai paket Maintenance / Dedicated Care khusus untuk sistem kami."
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-transparent hover:bg-white/10 border border-dashed border-white/50 hover:border-white text-xs sm:text-sm font-semibold text-white transition-all duration-200 group shrink-0"
+              onClick={() => trackWhatsAppClick("services_maintenance_custom", "custom_sla")}
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-white/10 border border-dashed border-white/40 hover:border-white text-xs font-semibold text-white transition-all duration-200 group shrink-0"
             >
               <span>Konsultasi Paket Khusus via WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </a>
           </MotionFadeIn>
 
           {/* Spacer Row Akhir Section 3 */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -679,11 +763,11 @@ export default function ServicesPage() {
         id="faq"
         className="pt-0 pb-0 px-6 sm:px-10 lg:px-16 xl:px-24 text-[#000519] relative bg-white border-b border-dashed border-neutral-300"
       >
-        <div className="max-w-[84rem] mx-auto w-full border border-dashed border-neutral-300 bg-white rounded-none shadow-none">
+        <div className="max-w-[84rem] mx-auto w-full border-x border-dashed border-neutral-300 bg-white rounded-none shadow-none">
           
           {/* Spacer Row Awal FAQ */}
           <div
-            className="w-full border-b border-dashed border-neutral-300 h-[60px] lg:h-[80px]"
+            className="w-full border-b border-dashed border-neutral-300 h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
@@ -693,12 +777,12 @@ export default function ServicesPage() {
             delay={0.05}
             className="p-8 sm:p-10 lg:p-12 border-b border-dashed border-neutral-300 space-y-3.5 w-full"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
-              <HelpCircle className="w-3.5 h-3.5 text-[#007FA1]" />
+            <div className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[11px] leading-none font-semibold bg-[#007FA1]/10 text-[#007FA1] border border-[#007FA1]/25 w-fit">
+              <HelpCircle className="w-3 h-3 text-[#007FA1]" />
               <span>FAQ &amp; Transparansi</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#000519] tracking-tight w-full max-w-none">
+            <h2 className="text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-[#000519] leading-[1.2] tracking-[-0.025em] w-full max-w-none">
               Hal yang Sering Ditanyakan Sebelum Memulai Proyek
             </h2>
 
@@ -716,7 +800,7 @@ export default function ServicesPage() {
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 cursor-pointer"
+                    className="w-full px-6 sm:px-8 lg:px-12 py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm sm:text-base font-semibold text-[#000519] tracking-tight">
@@ -731,7 +815,7 @@ export default function ServicesPage() {
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
+                      <m.div
                         key="content"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{
@@ -752,10 +836,10 @@ export default function ServicesPage() {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-[#52525b] leading-relaxed pt-0 font-normal border-t border-dashed border-neutral-100">
+                        <div className="px-6 pb-5 sm:px-8 sm:pb-6 lg:px-12 text-xs sm:text-sm text-[#52525b] leading-relaxed pt-4 font-normal border-t border-dashed border-neutral-100">
                           {faq.aId}
                         </div>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -767,10 +851,10 @@ export default function ServicesPage() {
           <MotionFadeIn
             direction="up"
             delay={0.1}
-            className="p-8 sm:p-10 lg:p-12 border-b border-dashed border-neutral-300 bg-[#fafafa]/50 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
+            className="px-6 sm:px-8 lg:px-12 py-7 sm:py-8 border-b border-dashed border-neutral-300 bg-[#fafafa]/50 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
           >
             <div className="space-y-1 max-w-xl">
-              <h3 className="text-lg sm:text-xl font-semibold text-[#000519] tracking-tight">
+              <h3 className="text-base sm:text-lg font-semibold text-[#000519] tracking-tight">
                 Siap Mendiskusikan Kebutuhan Sistem Bisnis Anda?
               </h3>
               <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed font-normal">
@@ -778,198 +862,38 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 shrink-0">
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-xs sm:text-sm font-semibold text-[#000519] transition-all shadow-xs group"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-transparent hover:bg-[#000519]/[0.05] border border-dashed border-[#000519]/35 hover:border-[#000519] text-xs font-semibold text-[#000519] transition-all duration-200 group"
               >
                 <span>Lihat Paket Maintenance Bulanan</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#000519] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </a>
               <a
-                href="https://wa.me/6283111030309?text=Halo%20Julhan%20%26%20Tim,%20saya%20ingin%20konsultasi%20pembuatan%20website/aplikasi."
+                href={buildWhatsAppUrl(
+                  "Halo Julhan & Tim, saya ingin konsultasi pembuatan website/aplikasi."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm group"
+                onClick={() => trackWhatsAppClick("services_faq_cta", "general")}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold transition-all duration-200 shadow-xs group"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5" />
                 <span>Konsultasi via WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </a>
             </div>
           </MotionFadeIn>
 
           {/* Spacer Row Akhir Halaman */}
           <div
-            className="w-full h-[60px] lg:h-[80px]"
+            className="w-full h-[48px] lg:h-[64px]"
             aria-hidden="true"
           />
 
         </div>
       </section>
-
-      {/* ════════════════════════════════════════════════════════════════
-          MODAL DETAIL SPESIFIKASI LAYANAN
-          Desain Seiras Card Layanan: Radius Lembut, Font Proporsional, Lebih Lapang & Bebas Caps Lock
-      ════════════════════════════════════════════════════════════════ */}
-      {selectedService && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setSelectedService(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-service-title"
-        >
-          <div
-            className="relative w-full max-w-4xl lg:max-w-5xl max-h-[90vh] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#000519] animate-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header Bar */}
-            <div className="p-6 sm:p-7 border-b border-dashed border-neutral-200 bg-white relative flex flex-col gap-3">
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => setSelectedService(null)}
-                className="absolute top-5 right-5 w-8 h-8 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-[#71717a] hover:text-[#000519] flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Tutup Detail Layanan"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2 pr-10">
-                <span className="text-xs font-semibold text-[#007FA1] px-2.5 py-0.5 rounded-md bg-[#007FA1]/10 border border-[#007FA1]/20">
-                  Spesifikasi Layanan
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold border bg-neutral-50 text-emerald-800 border-emerald-500/30">
-                  <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Estimasi: {selectedService.timeline}</span>
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <h3
-                  id="modal-service-title"
-                  className="text-xl sm:text-2xl font-bold text-[#000519] tracking-tight leading-snug pr-8"
-                >
-                  {selectedService.titleId}
-                </h3>
-
-                <p className="text-xs sm:text-[13px] text-[#52525b]">
-                  <strong className="text-[#000519] font-medium">Ideal untuk:</strong>{" "}
-                  {selectedService.idealForId}
-                </p>
-              </div>
-            </div>
-
-            {/* Modal Scrollable Body */}
-            <div
-              data-lenis-prevent
-              className="p-6 sm:p-7 space-y-5 overflow-y-auto bg-white text-[#000519] divide-y divide-dashed border-neutral-200"
-            >
-              {/* Cakupan & Ringkasan Solusi */}
-              <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-[#007FA1] block">
-                  Cakupan &amp; Ringkasan Solusi
-                </span>
-                <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed font-normal">
-                  {selectedService.fullDescId}
-                </p>
-              </div>
-
-              {/* Seluruh Deliverables (Semua Item Lengkap) */}
-              <div className="pt-5 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#007FA1] block">
-                    Yang Diterima Klien (Deliverables Resmi):
-                  </span>
-                  <span className="text-[11px] font-medium text-[#71717a] px-2 py-0.5 rounded-md bg-neutral-100 border border-neutral-200">
-                    {selectedService.deliverablesId.length} Butir Termasuk
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                  {selectedService.deliverablesId.map((item, i) => (
-                    <div
-                      key={i}
-                      className="p-3 sm:p-3.5 rounded-xl bg-[#fafafa]/80 hover:bg-[#fafafa] border border-neutral-200/80 hover:border-[#007FA1]/30 flex items-start gap-2.5 text-xs sm:text-[13px] text-[#334155] leading-snug transition-all"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="font-medium text-[#1e293b]">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Standar Teknologi & Infrastruktur */}
-              <div className="pt-5 space-y-2">
-                <span className="text-xs font-semibold text-[#007FA1] block">
-                  Standar Teknologi &amp; Infrastruktur:
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedService.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md bg-[#000519]/5 text-[11px] font-medium text-[#404040] border border-black/[0.04]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Garansi & Keamanan */}
-              <div className="pt-5">
-                <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
-                    <span className="text-xs font-semibold text-emerald-950 block">
-                      Garansi Resmi Bug &amp; 100% Hak Cipta Kode Milik Klien
-                    </span>
-                    <p className="text-[11px] sm:text-xs text-emerald-900/90 leading-relaxed font-normal">
-                      Setiap paket sudah mencakup garansi perbaikan bug pasca-peluncuran, bantuan setup server domain, dan seluruh source code diserahkan penuh tanpa biaya lisensi tersembunyi.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Sticky/Bottom Action Bar (Desain Ramping & Tipis) */}
-            <div className="py-4 sm:py-4.5 px-5 sm:px-7 border-t border-dashed border-neutral-200 bg-[#fafafa] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
-              <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider text-[#71717a] font-semibold block">
-                  Biaya Investasi &amp; Timeline:
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-[#007FA1] tracking-tight block">
-                  Kustom Sesuai Kebutuhan
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 sm:self-center">
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(null)}
-                  className="w-1/3 sm:w-auto px-4 py-2.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-[#000519] text-xs font-semibold transition-colors cursor-pointer text-center"
-                >
-                  Tutup
-                </button>
-                <a
-                  href={`https://wa.me/6283111030309?text=${encodeURIComponent(
-                    `Halo Julhan & Tim, saya ingin konsultasi mengenai layanan: ${selectedService.titleId}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-2/3 sm:w-auto px-5 py-2.5 rounded-lg bg-[#007FA1] hover:bg-[#006b88] text-white text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 group text-center cursor-pointer"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Konsultasi Gratis</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
     </div>
   );
 }

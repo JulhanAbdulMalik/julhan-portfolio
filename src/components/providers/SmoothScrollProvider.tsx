@@ -11,6 +11,13 @@ export function SmoothScrollProvider({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // Hormati preferensi aksesibilitas reduced-motion & biarkan perangkat touch/mobile memakai native scroll agar hemat CPU/baterai
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReducedMotion || isCoarsePointer) {
+      return;
+    }
+
     // Inisialisasi Lenis dengan inertia & resistance physics ala wpu.id
     const lenis = new Lenis({
       duration: 1.2, // durasi perlambatan (momentum)
