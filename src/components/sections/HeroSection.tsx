@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
@@ -8,6 +8,71 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { socialLinks } from "@/data/navigation";
 import { MotionFadeIn } from "@/components/motion/MotionFadeIn";
 import { trackWhatsAppClick } from "@/lib/analytics";
+
+const HERO_SERVICE_PHRASES = [
+  "Website & Mobile Application",
+  "Website Bisnis Premium",
+  "Website Coffee Shop & QR",
+  "Toko Online & QRIS Otomatis",
+  "Sistem Kasir & Dashboard",
+  "Aplikasi Mobile Flutter",
+  "Sistem Informasi Sekolah",
+];
+
+function HeroServiceTypewriter() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState(HERO_SERVICE_PHRASES[0]);
+  const [phase, setPhase] = useState<"paused" | "deleting" | "typing">("paused");
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const currentPhrase = HERO_SERVICE_PHRASES[phraseIndex];
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    if (phase === "paused") {
+      timeoutId = setTimeout(() => {
+        setPhase("deleting");
+      }, 2200);
+    } else if (phase === "deleting") {
+      if (displayedText.length > 0) {
+        timeoutId = setTimeout(() => {
+          setDisplayedText(currentPhrase.slice(0, displayedText.length - 1));
+        }, 38);
+      } else {
+        timeoutId = setTimeout(() => {
+          setPhraseIndex((prev) => (prev + 1) % HERO_SERVICE_PHRASES.length);
+          setPhase("typing");
+        }, 280);
+      }
+    } else if (phase === "typing") {
+      if (displayedText.length < currentPhrase.length) {
+        timeoutId = setTimeout(() => {
+          setDisplayedText(currentPhrase.slice(0, displayedText.length + 1));
+        }, 65);
+      } else {
+        setPhase("paused");
+      }
+    }
+
+    return () => clearTimeout(timeoutId);
+  }, [displayedText, phase, phraseIndex]);
+
+  return (
+    <span className="inline-block text-[#07DFFF] min-h-[1.15em]">
+      <span className="sr-only">{HERO_SERVICE_PHRASES[0]}</span>
+      <span aria-hidden="true">
+        {displayedText || "\u200B"}
+        <span
+          className={`inline-block align-[-0.1em] w-[3px] sm:w-[4px] h-[0.88em] bg-[#07DFFF] rounded-full ml-1 sm:ml-1.5 ${
+            phase === "paused" ? "animate-hero-caret" : "opacity-100"
+          }`}
+        />
+      </span>
+    </span>
+  );
+}
 
 export function HeroSection() {
   return (
@@ -233,7 +298,7 @@ export function HeroSection() {
         <h1 className="text-[2rem] sm:text-[2.9rem] md:text-[3.6rem] lg:text-[4.2rem] xl:text-[4.8rem] font-semibold text-white leading-[1.14] sm:leading-[1.15] tracking-[-0.03em] max-w-6xl">
           Wujudkan ide bisnis
           <br />
-          <span className="text-[#07DFFF]">Website & Mobile Application</span>
+          <HeroServiceTypewriter />
           <br />
           yang siap scale-up.
         </h1>

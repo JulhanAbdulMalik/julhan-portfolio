@@ -28,8 +28,10 @@ export function Navbar() {
       );
       setIsInsideHero(isHeroActive);
 
-      // Logika Smart Auto-Hide: Scroll ke bawah sembunyi, scroll ke atas muncul
-      if (currentScrollY > lastScrollY && currentScrollY > 70) {
+      // Logika Smart Auto-Hide: Scroll ke bawah sembunyi, scroll ke atas atau di paling atas muncul
+      if (currentScrollY <= 10) {
+        setVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 70) {
         // Sedang scroll ke BAWAH -> Sembunyikan navbar
         setVisible(false);
       } else if (currentScrollY < lastScrollY) {
@@ -67,9 +69,10 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  // Close menu automatically on route change
+  // Close menu & ensure navbar visible automatically on route change
   useEffect(() => {
     setMenuOpen(false);
+    setVisible(true);
   }, [pathname]);
 
   return (
